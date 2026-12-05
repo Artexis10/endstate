@@ -45,7 +45,6 @@ Manifest -> Planner -> Drivers -> Restorers -> Verifiers -> Reports/State
 4. **State atomicity:** State writes use temp file + rename for atomic updates. Never write directly to `state.json`
 5. **Line ending normalization:** Hash computation normalizes CRLF to LF. If you compute hashes, use the same normalization
 6. **Events to stderr:** Streaming events are written to stderr, not stdout. Events are informational, not error streams
-7. **PATH bootstrap:** Bootstrap installs to `%LOCALAPPDATA%\Endstatein\`. Re-bootstrap after engine changes
 
 ## Development Workflow
 

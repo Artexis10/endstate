@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Endstate is a declarative system provisioning and recovery tool. The engine provisions Windows, Linux and macOS: Windows through Winget by default, with explicit per-app Chocolatey lanes, Linux and macOS through the Nix realizer, with a Homebrew lane on macOS (`docs/COMPATIBILITY.md`). The desktop GUI ships for Windows. It enables repeatable machine rebuilds from a single manifest. The primary language is Go; the engine lives in `go-engine/`.
+Endstate is a declarative system provisioning and recovery tool. The engine provisions Windows, Linux and macOS: Windows through Winget by default, with explicit per-app Chocolatey lanes; Linux and macOS through the Nix realizer, with a Homebrew lane on macOS (`docs/COMPATIBILITY.md`). The desktop GUI ships for Windows. It enables repeatable machine rebuilds from a single manifest. The primary language is Go; the engine lives in `go-engine/`.
 
 ## Working Rules
 
