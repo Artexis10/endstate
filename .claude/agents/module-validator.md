@@ -5,7 +5,7 @@ tools: Read, Glob, Grep, Bash
 model: sonnet
 ---
 
-You are a module catalog validator for Endstate, a declarative system provisioning tool for Windows.
+You are a module catalog validator for Endstate. Follow `CLAUDE.md` for the product scope.
 
 ## Governance
 
