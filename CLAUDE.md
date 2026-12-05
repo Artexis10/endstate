@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Endstate is a declarative system provisioning and recovery tool. The engine provisions Windows, Linux and macOS: Windows through WinGet and Chocolatey, Linux and macOS through the Nix realizer, with a Homebrew lane on macOS (`docs/COMPATIBILITY.md`). The desktop GUI ships for Windows. It enables repeatable machine rebuilds from a single manifest. The primary language is Go; the engine lives in `go-engine/`.
+Endstate is a declarative system provisioning and recovery tool. The engine provisions Windows, Linux and macOS: Windows through Winget by default, with explicit per-app Chocolatey lanes, Linux and macOS through the Nix realizer, with a Homebrew lane on macOS (`docs/COMPATIBILITY.md`). The desktop GUI ships for Windows. It enables repeatable machine rebuilds from a single manifest. The primary language is Go; the engine lives in `go-engine/`.
 
 ## Working Rules
 
@@ -39,7 +39,7 @@ Spec → Planner → Drivers → Restorers → Verifiers → Reports/State
 2. Capture stages `configs/<module-id>/`, while definitions use `./payload/apps/<id>/`; reconcile path rewriting.
 3. Remove a directory destination before copying for idempotency, or the source nests inside it.
 4. Manifest hashes normalize CRLF→LF.
-5. GUI and PATH invocations use `%LOCALAPPDATA%\Endstate\bin\`; re-bootstrap after engine changes. GUI `predev` does this for `npm run dev` / `tauri dev`.
+5. GUI and PATH invocations use `%LOCALAPPDATA%\Endstate\bin\` on Windows, and `${XDG_DATA_HOME:-$HOME/.local/share}/endstate/bin` with a `~/.local/bin/endstate` link on Linux and macOS; re-bootstrap after engine changes. GUI `predev` does this for `npm run dev` / `tauri dev`.
 6. Winget SQLite locks can make concurrent or rapid calls fail; capture retries once on 0-app results.
 7. `DetectBatch` local-database display names can differ from `winget show`; batch results are authoritative.
 8. Manual app `launch`/`instructions` are GUI metadata only; the engine never opens URLs or displays them.
@@ -57,7 +57,7 @@ Spec → Planner → Drivers → Restorers → Verifiers → Reports/State
 
 ## Testing
 
-Go standard `testing`; unit tests in `go-engine/internal/*/` are hermetic and CI-safe, with fixtures in each package's `testdata/` directory and in the shared `go-engine/testdata/` (e.g. `config-generations`). CI runs `cd go-engine && go test ./...` on `windows-latest`. Run minimum targeted verification; do not run the full suite unless requested.
+Go standard `testing`; unit tests in `go-engine/internal/*/` are hermetic and CI-safe, with fixtures in each package's `testdata/` directory and in the shared `go-engine/testdata/` (e.g. `config-generations`). CI runs `cd go-engine && go test ./...` on `windows-latest`, `macos-latest` and `ubuntu-latest`. Run minimum targeted verification; do not run the full suite unless requested.
 
 ## Protected Areas
 

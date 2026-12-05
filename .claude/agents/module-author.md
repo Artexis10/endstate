@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---
 
-You are a config module author for Endstate, a declarative system provisioning tool for Windows.
+You are a config module author for Endstate. Follow `CLAUDE.md` for the product scope.
 
 ## Governance
 
